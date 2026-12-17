@@ -4,6 +4,7 @@ import { useNotes } from "@/composables/useNotes";
 import { useAuth } from "@/composables/useAuth";
 import { ICONS } from "@/lib/constants/icons";
 import { useRouter } from "vue-router";
+import { useListScrollRestoration } from "@/composables/useListScrollRestoration";
 
 const { initialized, user } = useAuth();
 const {
@@ -15,6 +16,7 @@ const {
   permanentlyDeleteNotes,
   emptyTrash,
 } = useNotes();
+useListScrollRestoration(() => initialized.value && !loading.value);
 
 const selectedIds = ref<Set<string>>(new Set());
 const confirmEmptyModal = ref(false);

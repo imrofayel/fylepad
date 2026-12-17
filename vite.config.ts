@@ -32,7 +32,14 @@ export default defineConfig(async () => ({
   },
 
   plugins: [
-    VueRouter(),
+    VueRouter({
+      // keep the stable router matching
+      caseSensitive: false,
+      trailingSlash: "ignore",
+      experimental: {
+        paramParsers: true,
+      },
+    }),
     vue(),
     ui({
       icon: {

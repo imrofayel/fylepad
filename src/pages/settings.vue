@@ -4,6 +4,7 @@ import { useColorMode } from "@vueuse/core";
 import { ref } from "vue";
 import { isCloudMode } from "@/lib/editorDb";
 import { useIsMobile } from "@/composables/useIsMobile";
+import { useRouter } from "vue-router";
 
 const items = ref([
   ...(isCloudMode()
@@ -14,6 +15,7 @@ const items = ref([
 
 const value = useColorMode();
 const { isMobile } = useIsMobile();
+const router = useRouter();
 </script>
 
 <template>
@@ -24,7 +26,7 @@ const { isMobile } = useIsMobile();
         variant="link"
         color="neutral"
         class="p-2 py-1.5"
-        @click="$router.push('/')"
+        @click="() => { router.push('/') }"
         :icon="ICONS.arrowBackFilled"
       />
       <div class="flex gap-2 items-center">

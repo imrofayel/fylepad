@@ -1,6 +1,12 @@
 import "./assets/css/main.css";
-import { createRouter, createWebHistory, createWebHashHistory } from "vue-router";
-import { routes } from "vue-router/auto-routes";
+import {
+  RouterLink,
+  RouterView,
+  ScrollRestoration,
+  SCROLL_RESTORATION_CAPTURE_DEFAULT,
+  SCROLL_RESTORATION_RESTORE_DEFAULT,
+} from "vue-router/experimental";
+import { router } from "./router";
 import { createApp } from "vue";
 import App from "./App.vue";
 import ui from "@nuxt/ui/vue-plugin";
@@ -11,8 +17,6 @@ import { patchFetchForTauri } from "@lib/tauri-fetch.js";
 import "@lib/xfce-icons";
 
 patchFetchForTauri();
-
-const IS_TAURI = "__TAURI_INTERNALS__" in window;
 
 addCollection({
   prefix: "icons",
@@ -30,12 +34,14 @@ addCollection({
   },
 });
 
-const router = createRouter({
-  history: IS_TAURI ? createWebHashHistory() : createWebHistory(),
-  routes,
-});
-
 const app = createApp(App);
+app.component("RouterLink", RouterLink);
+app.component("RouterView", RouterView);
+app.use(ScrollRestoration, {
+  router,
+  capture: SCROLL_RESTORATION_CAPTURE_DEFAULT,
+  restore: SCROLL_RESTORATION_RESTORE_DEFAULT,
+});
 app.use(router);
 app.use(ui);
 
