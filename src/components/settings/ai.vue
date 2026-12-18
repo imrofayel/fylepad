@@ -149,7 +149,7 @@ const selectModel = (model: AIModel) => {
                 :icon="ICONS.check"
                 size="lg"
                 :padded="false"
-                @click="isEditingKey = false"
+                @click="() => { isEditingKey = false }"
               />
             </div>
           </template>

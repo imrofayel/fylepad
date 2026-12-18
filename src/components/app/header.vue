@@ -8,12 +8,12 @@ const { closeTab, createTab, setActiveTab, tabs, activeTabId, isFocusMode } = us
 
 const selectTab = (id: string) => {
   setActiveTab(id);
-  router.replace({ path: "/editor", query: { id } });
+  router.replace({ name: "/editor", params: { id } });
 };
 
 const handleCreateTab = async () => {
   const note = await createTab();
-  router.push({ path: "/editor", query: { id: note.id } });
+  router.push({ name: "/editor", params: { id: note.id } });
 };
 
 const handleCloseTab = (id: string, event: Event) => {
@@ -21,7 +21,7 @@ const handleCloseTab = (id: string, event: Event) => {
   closeTab(id);
   // After closing, navigate to the next active tab or home
   if (tabs.value.length > 0) {
-    router.replace({ path: "/editor", query: { id: activeTabId.value } });
+    router.replace({ name: "/editor", params: { id: activeTabId.value } });
   } else {
     router.push("/");
   }
@@ -38,7 +38,7 @@ const handleCloseTab = (id: string, event: Event) => {
         variant="link"
         color="neutral"
         :icon="ICONS.home"
-        @click="$router.push('/')"
+        @click="() => { router.push('/') }"
         v-if="!isFocusMode"
       />
       <ButtonWithTooltip

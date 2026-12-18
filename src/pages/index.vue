@@ -1,12 +1,19 @@
 <script setup lang="ts">
 import { ref, watch, computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
+import { useListScrollRestoration } from "@/composables/useListScrollRestoration";
 import { useNotes } from "@/composables/useNotes";
 import { useAuth } from "@/composables/useAuth";
 import { ICONS } from "@/lib/constants/icons";
 import type { EditorTabRecord, CollectionRecord } from "@/lib/editorDb";
 import NoteFilters from "@/components/editor/NoteFilters.vue";
 import Menu from "@/components/header/menu.vue";
+
+definePage({
+  params: {
+    query: { c: { default: "all" } },
+  },
+});
 
 const router = useRouter();
 const route = useRoute();
@@ -147,29 +154,29 @@ function resetCollectionDateFilter() {
 
 function handleOpenNote(note: EditorTabRecord) {
   if (note.id.startsWith("temp-")) return;
-  router.push({ path: "/editor", query: { id: note.id } });
+  router.push({ name: "/editor", params: { id: note.id } });
 }
 
 async function handleCreateNote() {
   const note = await createNewNote();
   if (note) {
-    router.push({ path: "/editor", query: { id: note.id } });
+    router.push({ name: "/editor", params: { id: note.id } });
   }
 }
 
 async function handleImportFile() {
   const note = await importFile();
   if (note) {
-    router.push({ path: "/editor", query: { id: note.id } });
+    router.push({ name: "/editor", params: { id: note.id } });
   }
 }
 
 function goBack() {
-  router.push({ query: {} });
+  router.push({ params: { c: undefined } });
 }
 
 function openCollection(colId: string) {
-  router.push({ query: { c: colId } });
+  router.push({ params: { c: colId } });
 }
 
 function openRenameNote(note: EditorTabRecord) {
@@ -211,7 +218,7 @@ function openDeleteCollection(col: CollectionRecord) {
 async function confirmDeleteCollection() {
   await removeCollection(deleteCollectionId.value, deleteCollectionMode.value);
   deleteCollectionModal.value = false;
-  router.push({ query: {} });
+  router.push({ params: { c: undefined } });
 }
 
 async function confirmNewCollection() {
@@ -301,12 +308,14 @@ const addDropdownItems = computed(() => {
 });
 
 watch(
-  () => route.query.c,
+  () => route.params.c,
   (c) => {
-    activeCollectionId.value = (c as string) || "all";
+    activeCollectionId.value = c || "all";
   },
   { immediate: true },
 );
+
+useListScrollRestoration(() => initialized.value && !loading.value);
 
 watch(
   [initialized, user],

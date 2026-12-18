@@ -2,12 +2,19 @@
 import { defineAsyncComponent, computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useEditor } from "@/composables/useEditor";
+import { useListScrollRestoration } from "@/composables/useListScrollRestoration";
 import { useAuth } from "@/composables/useAuth";
 import { useAISettings } from "@/composables/useAISettings";
 import { useIsMobile } from "@/composables/useIsMobile";
 import { isCloudMode } from "@/lib/editorDb";
 import { ICONS } from "@/lib/constants/icons";
 import { loadNotesByIds } from "@/lib/notesDb";
+
+definePage({
+  params: {
+    query: { id: { default: "" } },
+  },
+});
 
 const EditorBlock = defineAsyncComponent(() => import("@/components/editor/block.vue"));
 
@@ -32,9 +39,13 @@ const {
   toggleFocusMode,
 } = useEditor();
 
-const noteId = computed(() => (route.query.id as string) || "");
+const noteId = computed(() => route.params.id);
 const notFound = ref(false);
 const loadingNote = ref(false);
+
+// The async editor block may render after the automatic restore: run it again
+// once the note is loaded so a back navigation reaches the saved position.
+useListScrollRestoration(() => !loadingNote.value && isReady.value);
 
 const activeTabConflicted = computed(() => conflictedTabs.value.has(activeTabId.value));
 
@@ -45,7 +56,7 @@ const handleReload = async () => {
 
 const handleCreateNote = async () => {
   const note = await createTab();
-  router.replace({ path: "/editor", query: { id: note.id } });
+  router.replace({ name: "/editor", params: { id: note.id } });
 };
 
 async function openNoteById(id: string) {
@@ -95,7 +106,7 @@ onMounted(async () => {
     await openNoteById(noteId.value);
   } else if (tabs.value.length > 0) {
     // No id in URL but tabs exist — redirect to the first tab
-    router.replace({ path: "/editor", query: { id: tabs.value[0].id } });
+    router.replace({ name: "/editor", params: { id: tabs.value[0].id } });
   }
   // else: no tabs, no id → show empty state
 });
@@ -171,7 +182,7 @@ onUnmounted(() => {
           variant="soft"
           color="warning"
           :icon="ICONS.settings"
-          @click="router.push('/settings')"
+          @click="() => { router.push('/settings') }"
         />
       </div>
     </Transition>
@@ -217,7 +228,7 @@ onUnmounted(() => {
         variant="soft"
         color="neutral"
         :icon="ICONS.home"
-        @click="router.push('/')"
+        @click="() => { router.push('/') }"
       />
     </div>
 
@@ -241,7 +252,7 @@ onUnmounted(() => {
           variant="soft"
           color="neutral"
           :icon="ICONS.home"
-          @click="$router.push('/')"
+          @click="() => { router.push('/') }"
         />
       </div>
     </div>

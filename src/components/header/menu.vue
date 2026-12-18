@@ -90,7 +90,7 @@ const exportToPDF = () => {
           :ui="{
             leadingIcon: 'size-4.5',
           }"
-          @click="router.push('/settings')"
+          @click="() => { router.push('/settings') }"
         />
 
         <UColorModeButton
