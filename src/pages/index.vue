@@ -16,9 +16,7 @@ definePage({
 });
 
 const router = useRouter();
-// Fallback for `sfc-typed-router`, which cannot read `Identifier.text` from
-// the TypeScript build vue-tsc passes to Volar (vue-router 5.7.3).
-const route = useRoute("/");
+const route = useRoute();
 const { initialized, user } = useAuth();
 const {
   notes,

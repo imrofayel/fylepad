@@ -41,7 +41,7 @@ importers:
         version: 5.0.0(vue@3.5.32(typescript@5.6.3))
       '@nuxt/ui':
         specifier: ^4.6.1
-        version: 4.6.1(@tiptap/extensions@3.26.0(@tiptap/core@3.22.4(@tiptap/pm@3.22.4))(@tiptap/pm@3.22.4))(@tiptap/y-tiptap@3.0.3(prosemirror-model@1.25.4)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(y-protocols@1.0.7(yjs@13.6.30))(yjs@13.6.30))(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(embla-carousel@8.6.0)(idb-keyval@6.2.2)(tailwindcss@4.2.2)(typescript@5.6.3)(vue-router@5.7.3(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(esbuild@0.27.7)(vue@3.5.32(typescript@5.6.3)))(vue@3.5.32(typescript@5.6.3))(yjs@13.6.30)(zod@4.3.6)
+        version: 4.6.1(@tiptap/extensions@3.26.0(@tiptap/core@3.22.4(@tiptap/pm@3.22.4))(@tiptap/pm@3.22.4))(@tiptap/y-tiptap@3.0.3(prosemirror-model@1.25.4)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(y-protocols@1.0.7(yjs@13.6.30))(yjs@13.6.30))(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(embla-carousel@8.6.0)(idb-keyval@6.2.2)(tailwindcss@4.2.2)(typescript@5.6.3)(vue-router@5.7.5(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(esbuild@0.27.7)(vue@3.5.32(typescript@5.6.3)))(vue@3.5.32(typescript@5.6.3))(yjs@13.6.30)(zod@4.3.6)
       '@shikijs/twoslash':
         specifier: ^4.0.2
         version: 4.0.2(typescript@5.6.3)
@@ -181,8 +181,8 @@ importers:
         specifier: ^3.5.32
         version: 3.5.32(typescript@5.6.3)
       vue-router:
-        specifier: ^5.7.3
-        version: 5.7.3(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(esbuild@0.27.7)(vue@3.5.32(typescript@5.6.3))
+        specifier: ^5.7.5
+        version: 5.7.5(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(esbuild@0.27.7)(vue@3.5.32(typescript@5.6.3))
     devDependencies:
       '@tauri-apps/cli':
         specifier: ^2.10.1
@@ -4364,8 +4364,8 @@ packages:
       '@vue/composition-api':
         optional: true
 
-  vue-router@5.7.3:
-    resolution: {integrity: sha512-laIsPU54BsEMCz7nsYj/8Aa9KtZgmFeLOj+Cgd35JmF+9bYMTbuaf0CINNo39dzB5u8JA9H/Xefzw9p6r+ZbIg==}
+  vue-router@5.7.5:
+    resolution: {integrity: sha512-2YSXFB/NjIGlWH47gca4tnNlxDWJkK7pcFRvHZMCCiBY3oVWQ4Yk6l2DtP22Bw8Qy5ZPVgYS4+04TaOTPsWiVQ==}
     peerDependencies:
       '@pinia/colada': ^2.0.2
       '@vue/compiler-sfc': ^3.5.34 || ^3.6.0-0 || ^4.0.0-0
@@ -4908,7 +4908,7 @@ snapshots:
       pkg-types: 2.3.0
       std-env: 4.1.0
 
-  '@nuxt/ui@4.6.1(@tiptap/extensions@3.26.0(@tiptap/core@3.22.4(@tiptap/pm@3.22.4))(@tiptap/pm@3.22.4))(@tiptap/y-tiptap@3.0.3(prosemirror-model@1.25.4)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(y-protocols@1.0.7(yjs@13.6.30))(yjs@13.6.30))(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(embla-carousel@8.6.0)(idb-keyval@6.2.2)(tailwindcss@4.2.2)(typescript@5.6.3)(vue-router@5.7.3(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(esbuild@0.27.7)(vue@3.5.32(typescript@5.6.3)))(vue@3.5.32(typescript@5.6.3))(yjs@13.6.30)(zod@4.3.6)':
+  '@nuxt/ui@4.6.1(@tiptap/extensions@3.26.0(@tiptap/core@3.22.4(@tiptap/pm@3.22.4))(@tiptap/pm@3.22.4))(@tiptap/y-tiptap@3.0.3(prosemirror-model@1.25.4)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(y-protocols@1.0.7(yjs@13.6.30))(yjs@13.6.30))(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(embla-carousel@8.6.0)(idb-keyval@6.2.2)(tailwindcss@4.2.2)(typescript@5.6.3)(vue-router@5.7.5(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(esbuild@0.27.7)(vue@3.5.32(typescript@5.6.3)))(vue@3.5.32(typescript@5.6.3))(yjs@13.6.30)(zod@4.3.6)':
     dependencies:
       '@floating-ui/dom': 1.7.6
       '@iconify/vue': 5.0.0(vue@3.5.32(typescript@5.6.3))
@@ -4977,7 +4977,7 @@ snapshots:
       vaul-vue: 0.4.1(reka-ui@2.9.3(vue@3.5.32(typescript@5.6.3)))(vue@3.5.32(typescript@5.6.3))
       vue-component-type-helpers: 3.2.6
     optionalDependencies:
-      vue-router: 5.7.3(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(esbuild@0.27.7)(vue@3.5.32(typescript@5.6.3))
+      vue-router: 5.7.5(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(esbuild@0.27.7)(vue@3.5.32(typescript@5.6.3))
       zod: 4.3.6
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -8698,7 +8698,7 @@ snapshots:
     dependencies:
       vue: 3.5.32(typescript@5.6.3)
 
-  vue-router@5.7.3(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(esbuild@0.27.7)(vue@3.5.32(typescript@5.6.3)):
+  vue-router@5.7.5(@voidzero-dev/vite-plus-core@0.1.18(@types/node@25.6.0)(esbuild@0.27.7)(jiti@2.6.1)(typescript@5.6.3)(yaml@2.8.3))(esbuild@0.27.7)(vue@3.5.32(typescript@5.6.3)):
     dependencies:
       '@vue-macros/common': 3.1.4(vue@3.5.32(typescript@5.6.3))
       '@vue/devtools-api': 8.2.1

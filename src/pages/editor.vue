@@ -12,14 +12,13 @@ import { loadNotesByIds } from "@/lib/notesDb";
 
 definePage({
   params: {
-    query: { id: {} },
+    query: { id: { default: "" } },
   },
 });
 
 const EditorBlock = defineAsyncComponent(() => import("@/components/editor/block.vue"));
 
-// See the note in index.vue: explicit route name keeps the params typed.
-const route = useRoute("/editor");
+const route = useRoute();
 const router = useRouter();
 const { initialized, user } = useAuth();
 const aiSettings = useAISettings();
@@ -40,7 +39,7 @@ const {
   toggleFocusMode,
 } = useEditor();
 
-const noteId = computed(() => route.params.id ?? "");
+const noteId = computed(() => route.params.id);
 const notFound = ref(false);
 const loadingNote = ref(false);
 

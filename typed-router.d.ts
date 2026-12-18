@@ -49,7 +49,7 @@ declare module 'vue-router/auto-routes' {
       '/editor',
       '/editor',
       { 'id'?: string | undefined },
-      { 'id': string | undefined },
+      { 'id': string },
       | never
     >,
     '/settings': RouteRecordInfo<
